@@ -132,7 +132,7 @@ const SAMPLE_OFFERS = [
 ];
 function localDateInDays(days,hour,minute=0){const d=new Date();d.setDate(d.getDate()+days);d.setHours(hour,minute,0,0);return d.toISOString();}
 function createInitialState(){
-  const members=MEMBERS.map(m=>({id:m.id,name:m.name,ledger:[{id:'welcome-'+m.id,type:'Welcome credit',reference:'10 starting credits',date:new Date().toISOString(),amount:STARTING_CREDITS}]}));
+  const members=MEMBERS.map(m=>({id:m.id,name:m.name,ledger:[]}));
   const offers=SAMPLE_OFFERS.map((o,index)=>({
     id:'offer-'+index,title:o.title,mentor:o.mentor,category:o.category,level:o.level,
     duration:o.duration,cost:o.cost,ratingSum:o.rating*o.count,ratingCount:o.count,
