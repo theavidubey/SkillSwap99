@@ -1,86 +1,330 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#121a2a">
-  <meta name="description" content="SkillSwap — teach what you know, learn what you need, and exchange time credits.">
-  <title>SkillSwap — Learn together</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b32">
+<meta name="description" content="SkillSwap — teach what you know, learn what you need, and exchange time credits.">
+<title>SkillSwap — Teach. Learn. Exchange.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--teal:#087f78;--teal-dark:#075d59;--teal-soft:#e3f5f1;--coral:#ff806e;--coral-soft:#fff0ec;--ink:#142d32;--muted:#718287;--line:#e4eceb;--paper:#f5f8f7;--white:#fff;--shadow:0 12px 35px rgba(20,63,62,.07);--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'DM Sans',Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffab9d;outline-offset:2px}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:248px;padding:27px 19px;background:#102b32;color:#fff;display:flex;flex-direction:column;z-index:10}.brand{display:flex;gap:11px;align-items:center;text-decoration:none;color:#fff;font:800 22px Manrope;letter-spacing:-1px}.brand-mark{width:40px;height:40px;background:var(--coral);color:#183b3b;border-radius:13px;display:grid;place-items:center;font-size:22px}.brand-name span{color:#73d0c4}.brand small{display:block;color:#99b4b4;font:600 8px 'DM Sans';letter-spacing:1.6px;margin-top:2px}.side-label{font-size:9px;letter-spacing:1.7px;color:#769292;font-weight:700;margin:50px 0 12px 10px}.nav{display:grid;gap:7px}.nav-btn{border:0;background:transparent;color:#b2c4c2;text-align:left;padding:13px 12px;border-radius:10px;font:600 12px 'DM Sans';display:flex;align-items:center;gap:12px}.nav-btn .nav-icon{font-size:18px;width:22px;text-align:center}.nav-btn:hover,.nav-btn.active{background:#1c4247;color:#fff}.nav-btn.active{box-shadow:inset 3px 0 var(--coral)}.side-bottom{margin-top:auto}.side-quote{padding:16px;background:#193b40;border:1px solid #2c5557;border-radius:13px}.side-quote .spark{color:#ff9b8e;font-size:20px}.side-quote strong{display:block;font:700 13px/1.5 Manrope;margin:9px 0 5px}.side-quote p{font-size:10px;color:#a9c0bd;line-height:1.6;margin:0}.roll{margin:18px 4px 0;color:#8aa6a2;font-size:9px;letter-spacing:1.2px}.roll strong{display:block;color:#ffd0c7;font-size:14px;letter-spacing:1.5px;margin-top:6px}.reset-btn{margin:12px 0 0;padding:8px 4px;border:0;background:none;color:#a8bfbb;text-align:left;font-size:10px}.reset-btn:hover{color:#fff}.main{margin-left:248px;padding:0 44px 24px;max-width:1650px}.topbar{height:99px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}.eyebrow{font-size:9px;font-weight:700;letter-spacing:1.7px;color:#8b9b9d}.topbar h1{font:800 23px Manrope;letter-spacing:-.8px;margin:5px 0 0}.top-actions{display:flex;gap:10px;align-items:center}.top-actions label{font-size:9px;color:#849496;font-weight:700;letter-spacing:1.1px}.top-actions select,.filter-select{border:1px solid var(--line);background:#fff;color:#304a4c;border-radius:9px;padding:10px 30px 10px 11px;font-size:11px;font-weight:600}.avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#dff3ef;color:var(--teal-dark);font-weight:800}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(115deg,#12373a,#146a66);min-height:290px;border-radius:19px;color:#fff;padding:34px 39px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden}.hero:after{content:'';position:absolute;width:430px;height:430px;border-radius:50%;border:1px solid #ffffff16;right:70px;top:-220px}.hero-copy{position:relative;z-index:1;max-width:610px}.hero .eyebrow{color:#a7ddd4}.hero h2{font:800 clamp(30px,3.3vw,43px)/1.12 Manrope;letter-spacing:-1.7px;margin:13px 0}.hero h2 em{font-style:normal;color:#ff9b8c}.hero p{color:#c3d8d5;line-height:1.7;font-size:12px;max-width:470px}.roll-chip{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #ffffff35;background:#ffffff0d;border-radius:8px;margin-top:9px;font-size:9px;letter-spacing:1.3px;color:#b9d9d4;font-weight:700}.roll-chip b{font-size:12px;letter-spacing:1.4px;color:#ffd2c9}.hero-stats{display:flex;gap:25px;margin-top:22px;color:#bfd3d0;font-size:10px;flex-wrap:wrap}.hero-stats b{color:#fff;font-size:14px;margin-right:4px}.hero-art{width:275px;height:220px;position:relative;display:grid;place-items:center;flex-shrink:0}.art-ring{position:absolute;border:1px solid #9ed8ce66;border-radius:50%;transform:rotate(-25deg)}.ring-a{width:230px;height:150px}.ring-b{width:165px;height:220px}.art-core{width:82px;height:82px;background:var(--coral);color:#164447;border-radius:25px;display:grid;place-items:center;font-size:38px;box-shadow:0 15px 45px #071e2055}.art-tag{position:absolute;background:#fff;color:#28474a;padding:9px 12px;border-radius:8px;font-size:10px;font-weight:700;box-shadow:var(--shadow)}.art-one{top:10px;left:-4px}.art-two{right:-2px;top:100px}.art-three{bottom:5px;left:28px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 17px}.section-head h2{font:800 20px Manrope;letter-spacing:-.6px;margin:6px 0 4px}.section-head p{font-size:11px;color:var(--muted);margin:0;line-height:1.6}.section-head.compact{margin-top:30px}.result-count{font-size:10px;color:var(--muted);padding-bottom:4px}.filters{display:flex;gap:9px;margin:17px 0}.search-box{flex:1;min-width:170px;display:flex;align-items:center;gap:8px;padding:0 12px;height:40px;background:#fff;border:1px solid var(--line);border-radius:9px;color:#92a1a0}.search-box input{width:100%;border:0;outline:0;font-size:11px;color:var(--ink)}.filter-select{height:40px;min-width:125px}.offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.offer-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;min-height:210px;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}.offer-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.offer-top{display:flex;justify-content:space-between;align-items:center;gap:7px}.category{background:var(--teal-soft);color:var(--teal-dark);padding:6px 8px;border-radius:6px;font-size:9px;font-weight:700;letter-spacing:.4px}.level{font-size:9px;color:#859495}.offer-card h3{font:700 14px Manrope;margin:14px 0 5px}.mentor{font-size:10px;color:#809090}.offer-meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;color:#869594;font-size:9px}.offer-meta b{color:#3a5554}.star{color:#d48b36}.offer-bottom{margin-top:auto;padding-top:12px;border-top:1px solid #eff3f2;display:flex;justify-content:space-between;align-items:center;gap:8px}.cost{font:800 16px Manrope}.cost small{font:500 9px 'DM Sans';color:#859493}.btn{border:0;border-radius:8px;padding:10px 13px;font-size:10px;font-weight:700;transition:background .15s,transform .15s}.btn:active{transform:scale(.98)}.btn-primary{background:var(--teal);color:#fff}.btn-primary:hover{background:var(--teal-dark)}.btn-coral{background:var(--coral);color:#193b3b}.btn-coral:hover{background:#ff9585}.btn-outline{border:1px solid var(--line);background:#fff;color:#395354}.btn-outline:hover{background:#f6faf9}.btn:disabled{opacity:.45;cursor:not-allowed}.fully-booked{background:var(--coral-soft);color:#c55f51;padding:7px 9px;border-radius:7px;font-size:9px;font-weight:700}.notice{display:none;padding:12px 14px;border-radius:9px;margin:-11px 0 19px;font-size:11px;line-height:1.5}.notice.show{display:block}.notice.success{background:#e4f6ee;color:#176b4d;border:1px solid #c9ebdb}.notice.error{background:#fff0ec;color:#a64236;border:1px solid #f9d7d0}.notice.info{background:#eaf4f3;color:#315c5b;border:1px solid #d6e8e6}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0}.summary-card{border:1px solid var(--line);background:#fff;border-radius:12px;padding:16px}.summary-card span{display:block;color:#8a9998;font-size:9px;letter-spacing:1px;font-weight:700}.summary-card strong{display:block;font:800 23px Manrope;margin-top:7px}.summary-card small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.wallet-panel{background:linear-gradient(120deg,#12373a,#146a66);color:white;padding:25px 28px;border-radius:15px;max-width:760px;position:relative;overflow:hidden}.wallet-panel .eyebrow{color:#a7dad2}.wallet-balance{font:800 42px Manrope;margin:10px 0}.wallet-balance small{font:500 12px 'DM Sans';color:#c1d9d5}.wallet-panel p{font-size:11px;color:#bfd6d2}.wallet-foot{display:flex;gap:24px;flex-wrap:wrap;border-top:1px solid #ffffff25;padding-top:14px;margin-top:20px;color:#c5d9d5;font-size:9px;position:relative}.wallet-decoration{position:absolute;right:45px;top:5px;font-size:105px;color:#ffffff12}.table-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:570px}th{text-align:left;background:#f8fbfa;padding:13px 17px;color:#8b9a99;font-size:8px;letter-spacing:1.2px}td{border-top:1px solid #eef2f1;padding:14px 17px;color:#5d7472;font-size:10px}td:first-child{font-weight:700;color:#274343}.positive{color:#16855d;font-weight:700}.negative{color:#c15d50;font-weight:700}.zero{color:#8a9695;font-weight:700}.pill{background:var(--teal-soft);color:var(--teal-dark);border-radius:20px;padding:8px 11px;font-size:9px;font-weight:700}.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin:22px 0 16px;overflow:auto}.tab{border:0;border-bottom:2px solid transparent;background:none;padding:11px 13px;color:#8b9998;font-size:10px;font-weight:700;white-space:nowrap}.tab.active{color:var(--teal);border-color:var(--coral)}.stack{display:grid;gap:11px}.session-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;display:flex;align-items:center;gap:14px}.date-badge{min-width:48px;background:var(--teal-soft);color:var(--teal-dark);border-radius:9px;padding:8px;text-align:center}.date-badge b{display:block;font:800 17px Manrope}.date-badge small{font-size:8px;text-transform:uppercase}.session-main{flex:1;min-width:0}.session-main h3{font:700 12px Manrope;margin:0 0 5px}.session-main p{font-size:9px;color:#80908f;line-height:1.6;margin:0;overflow-wrap:anywhere}.session-side{display:grid;justify-items:end;gap:7px}.status{border-radius:20px;padding:5px 9px;font-size:8px;font-weight:700;background:#fff3df;color:#9b6a1c}.status.Completed{background:#e2f6eb;color:#13754e}.status.Cancelled{background:#f0f2f2;color:#798887}.actions{display:flex;gap:5px}.actions .btn{padding:7px 9px;font-size:9px}.mentor-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.form-card,.info-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:21px}.form-title{display:flex;align-items:center;gap:11px;margin-bottom:18px}.form-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:var(--coral-soft);color:#c35e50;font-size:19px}.form-title h3{font:800 14px Manrope;margin:0 0 3px}.form-title p{font-size:10px;color:var(--muted);margin:0}.form-card label{display:block;font-size:9px;font-weight:700;color:#506563;margin-bottom:12px}.form-card input,.form-card select{width:100%;display:block;margin-top:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 11px;font-size:10px;color:#334e4d}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full-width{width:100%;display:flex;justify-content:space-between;align-items:center}.info-card{background:#153b3d;color:#fff}.info-card .eyebrow{color:#a3d7ce}.info-card h3{font:800 22px/1.3 Manrope;margin:12px 0}.info-card p{font-size:10px;line-height:1.7;color:#c1d7d3}.info-step{border-top:1px solid #ffffff25;padding:11px 0;font-size:10px;color:#e0eeeb}.info-step b{color:#ff9b8c;margin-right:11px}.info-note{margin-top:11px;padding:13px;background:var(--coral-soft);color:#b85d50;border-radius:10px;font-size:10px;line-height:1.5;display:flex;gap:9px}.info-note span{color:#687f7b}.empty{padding:35px 20px;background:#fff;border:1px dashed #d8e4e1;border-radius:12px;text-align:center;color:#80918f;font-size:11px;line-height:1.6}.hidden{display:none!important}.booking-row{display:flex;align-items:center;gap:12px}.booking-row .booking-info{flex:1}.booking-info b{display:block;font-size:11px}.booking-info small{display:block;margin-top:4px;color:#80908f;font-size:9px}.slot-count{font-size:9px;color:var(--muted)}.modal-backdrop{position:fixed;inset:0;background:#0c2426aa;display:grid;place-items:center;padding:18px;z-index:30}.modal{width:min(490px,100%);background:#fff;border-radius:16px;padding:25px;box-shadow:0 25px 80px #102b3244;position:relative;max-height:90vh;overflow:auto}.modal-close{position:absolute;right:17px;top:13px;border:0;background:none;font-size:24px;color:#82918f}.modal h2{font:800 21px Manrope;margin:8px 0 5px}.modal-sub{font-size:10px;color:var(--muted)}.slot-options{display:grid;gap:8px;margin:18px 0}.slot-option{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:9px;font-size:10px;cursor:pointer}.slot-option.selected{border-color:var(--teal);background:#eef9f6}.slot-option input{accent-color:var(--teal)}.modal-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:15px;font-size:11px}.modal-note{color:var(--muted);font-size:9px;margin-top:12px;line-height:1.5}footer{border-top:1px solid var(--line);padding:17px 0;margin-top:45px;color:#879694;font-size:9px}footer b{color:#4f6e6a;margin-left:5px}footer span{float:right;letter-spacing:1px}
+@media(max-width:1120px){.main{padding:0 26px}.offer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-art{width:220px}}
+@media(max-width:760px){.sidebar{position:sticky;top:0;width:100%;height:auto;padding:10px 13px;display:block}.brand{font-size:17px}.brand-mark{width:32px;height:32px}.brand small,.side-label,.side-bottom{display:none}.nav{display:flex;gap:3px;margin-top:9px;overflow:auto}.nav-btn{white-space:nowrap;padding:9px 10px;font-size:10px;gap:6px}.nav-btn .nav-icon{font-size:14px;width:17px}.main{margin:0;padding:0 14px 20px}.topbar{height:auto;min-height:79px;margin-bottom:17px;gap:8px}.topbar h1{font-size:18px}.top-actions{gap:6px}.top-actions label{display:none}.top-actions select{max-width:145px;padding:9px 6px;font-size:10px}.avatar{display:none}.hero{padding:23px 20px;min-height:245px}.hero h2{font-size:29px}.hero p{font-size:10px;max-width:300px}.hero-art{width:105px;transform:scale(.7);transform-origin:center;opacity:.85}.hero-stats{gap:11px}.hero-stats span{font-size:8px}.section-head{margin-top:25px}.section-head h2{font-size:18px}.filters{flex-wrap:wrap}.search-box{flex-basis:100%}.filter-select{flex:1;min-width:0}.offer-grid{grid-template-columns:1fr}.offer-card{min-height:195px}.summary-grid{grid-template-columns:1fr 1fr}.summary-card:last-child{grid-column:1/-1}.mentor-grid{grid-template-columns:1fr}.session-card{align-items:flex-start;padding:12px;gap:8px}.date-badge{min-width:40px}.session-side{min-width:78px}.actions{flex-direction:column}.wallet-panel{padding:21px}.wallet-balance{font-size:35px}.wallet-foot{gap:9px;flex-direction:column}.tabs{margin-top:17px}.tab{padding:10px}footer span{float:none;display:block;margin-top:8px}}
+@media(max-width:390px){.hero-art{display:none}.topbar h1{font-size:16px}.top-actions select{max-width:125px}.roll-chip{font-size:8px}.form-row{gap:6px}}
+</style>
 </head>
 <body>
-<div class="layout">
+<div class="app">
   <aside class="sidebar">
-    <a class="brand" href="#" aria-label="SkillSwap home"><span class="brand-mark">S</span><span>skill<span class="brand-accent">swap</span><small>PEER LEARNING NETWORK</small></span></a>
-    <div class="side-label">WORKSPACE</div>
-    <nav id="navigation">
-      <button class="nav-link active" data-page="market"><span>⌕</span> Marketplace</button>
-      <button class="nav-link" data-page="wallet"><span>◈</span> Credit wallet</button>
-      <button class="nav-link" data-page="sessions"><span>▤</span> My sessions</button>
-      <button class="nav-link" data-page="mentor"><span>✳</span> Mentor desk</button>
+    <a class="brand" href="#home"><span class="brand-mark">S</span><span class="brand-name">skill<span>swap</span><small>PEER LEARNING NETWORK</small></span></a>
+    <div class="side-label">YOUR WORKSPACE</div>
+    <nav class="nav" id="mainNav">
+      <button class="nav-btn active" data-page="market"><span class="nav-icon">⌕</span> Marketplace</button>
+      <button class="nav-btn" data-page="wallet"><span class="nav-icon">◈</span> Credit wallet</button>
+      <button class="nav-btn" data-page="book"><span class="nav-icon">◷</span> Book a session</button>
+      <button class="nav-btn" data-page="sessions"><span class="nav-icon">▤</span> My sessions</button>
+      <button class="nav-btn" data-page="mentor"><span class="nav-icon">✳</span> Mentor desk</button>
     </nav>
-    <div class="sidebar-bottom">
-      <div class="sidebar-tip"><div class="tip-star">✦</div><strong>Knowledge grows<br>when it's shared.</strong><p>Teach what you know. Learn what you love.</p></div>
-      <div class="roll-number">YOUR ROLL NUMBER<strong>2601040065</strong></div>
+    <div class="side-bottom">
+      <div class="side-quote"><div class="spark">✦</div><strong>Knowledge grows<br>when it's shared.</strong><p>Teach what you know. Learn what you love.</p></div>
+      <div class="roll">YOUR ROLL NUMBER<strong>2601040065</strong></div>
       <button class="reset-btn" id="resetDemo">↻ Reset demo data</button>
     </div>
   </aside>
   <main class="main">
-    <header class="topbar">
-      <div><div class="eyebrow" id="currentDate"></div><h1 id="pageTitle">Find your next skill</h1></div>
-      <div class="top-actions"><label for="memberSelect">DEMO MEMBER</label><select id="memberSelect" aria-label="Switch demo member"></select><div class="avatar" id="avatar">A</div></div>
-    </header>
-    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <header class="topbar"><div><div class="eyebrow" id="todayLabel"></div><h1 id="pageTitle">Find your next skill</h1></div><div class="top-actions"><label for="memberSelect">DEMO MEMBER</label><select id="memberSelect" aria-label="Switch demo member"></select><div class="avatar" id="avatar">A</div></div></header>
+    <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
     <section class="page active" id="page-market">
-      <div class="hero">
-        <div class="hero-copy"><div class="eyebrow pale">THE CAMPUS SKILL EXCHANGE</div><h2>Trade skills.<br><em>Not money.</em></h2><p>Learn from your peers, share what you know, and grow together — one hour at a time.</p><div class="roll-tag">ROLL NUMBER <b>2601040065</b></div><div class="hero-stats"><span><b>10</b> starter credits</span><span><b>1:1</b> time exchange</span><span><b>100%</b> peer powered</span></div></div>
-        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-center">↗</div><span class="float-tag tag-a">✦ Share a skill</span><span class="float-tag tag-b">◈ Earn credits</span><span class="float-tag tag-c">⌁ Learn together</span></div>
+      <div class="hero" id="home">
+        <div class="hero-copy"><div class="eyebrow">THE CAMPUS SKILL EXCHANGE</div><h2>Trade skills.<br><em>Not money.</em></h2><p>Learn from your peers, share what you know, and grow together — one hour at a time.</p><div class="roll-chip">YOUR ROLL NUMBER <b>2601040065</b></div><div class="hero-stats"><span><b>10</b> starter credits</span><span><b>1:1</b> time exchange</span><span><b>100%</b> peer powered</span></div></div>
+        <div class="hero-art" aria-hidden="true"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-core">↗</div><span class="art-tag art-one">✦ Share a skill</span><span class="art-tag art-two">◈ Earn credits</span><span class="art-tag art-three">⌁ Learn together</span></div>
       </div>
-      <div class="section-heading"><div><div class="eyebrow">DISCOVER & LEARN</div><h2>Explore the marketplace</h2><p>Find a skill, book a time, and start learning.</p></div><span class="result-count" id="resultCount"></span></div>
-      <div class="filters">
-        <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search skills or mentors..." aria-label="Search skills or mentors"></div>
-        <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option><option>Technology</option><option>Design</option><option>Languages</option><option>Business</option><option>Music</option><option>Academics</option><option>Creative</option></select>
-        <select id="levelFilter" aria-label="Filter by level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
-        <select id="sortFilter" aria-label="Sort offers"><option value="recommended">Recommended</option><option value="cost-low">Credits: low to high</option><option value="cost-high">Credits: high to low</option><option value="rating">Top rated</option></select>
-      </div>
+      <div class="section-head"><div><div class="eyebrow">DISCOVER & LEARN</div><h2>Explore the marketplace</h2><p>Search peer-led sessions and find a time that works for you.</p></div><span class="result-count" id="offerCount"></span></div>
+      <div class="filters"><div class="search-box"><span>⌕</span><input id="marketSearch" type="search" placeholder="Search by skill or mentor..." aria-label="Search by skill or mentor"></div><select class="filter-select" id="categoryFilter" aria-label="Filter category"><option value="">All categories</option><option>Technology</option><option>Design</option><option>Languages</option><option>Business</option><option>Music</option><option>Academics</option><option>Creative</option></select><select class="filter-select" id="levelFilter" aria-label="Filter level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select><select class="filter-select" id="sortFilter" aria-label="Sort offers"><option value="recommended">Recommended</option><option value="costAsc">Cost: low to high</option><option value="costDesc">Cost: high to low</option><option value="rating">Top rated</option></select></div>
       <div class="offer-grid" id="offerGrid"></div>
     </section>
+
     <section class="page" id="page-wallet">
-      <div class="section-heading"><div><div class="eyebrow">YOUR BALANCE</div><h2>Credit wallet</h2><p>Every credit accounted for. No money, just time.</p></div></div>
-      <div class="wallet-card"><div class="eyebrow pale">AVAILABLE CREDITS</div><div class="wallet-balance" id="walletBalance">10 <small>credits</small></div><p>Earn credits by sharing your skills with others.</p><div class="wallet-foot"><span>✦ 10 welcome credits for every member</span><span>All activity is recorded in your ledger</span></div><div class="wallet-watermark">◈</div></div>
-      <div class="section-heading compact"><div><h2>Transaction history</h2><p>A complete record of your credit activity.</p></div><button class="btn btn-outline" id="exportLedger">↓ Export CSV</button></div>
-      <div class="table-card"><div class="table-scroll"><table><thead><tr><th>TRANSACTION</th><th>SESSION / REFERENCE</th><th>DATE</th><th>AMOUNT</th></tr></thead><tbody id="ledgerRows"></tbody></table></div><div class="empty hidden" id="ledgerEmpty">No transactions yet.</div></div>
+      <div class="section-head"><div><div class="eyebrow">YOUR TIME CREDITS</div><h2>Credit wallet</h2><p>Your balance is calculated from the full transaction ledger.</p></div></div>
+      <div class="wallet-panel"><div class="eyebrow">AVAILABLE BALANCE</div><div class="wallet-balance" id="walletBalance">10 <small>credits</small></div><p>Every credit movement is recorded. No hidden deductions.</p><div class="wallet-foot"><span>✦ 10 starting credits</span><span id="escrowInfo">0 credits currently held in booked sessions</span><span id="poolInfo">0 credits in community pool</span></div><div class="wallet-decoration">◈</div></div>
+      <div class="summary-grid"><div class="summary-card"><span>STARTING CREDIT</span><strong>10</strong><small>Welcome balance</small></div><div class="summary-card"><span>ACTIVE BOOKINGS</span><strong id="walletActive">0 / 3</strong><small>Maximum per learner</small></div><div class="summary-card"><span>LEDGER ENTRIES</span><strong id="ledgerCount">1</strong><small>Complete audit trail</small></div></div>
+      <div class="section-head compact"><div><h2>Transaction history</h2><p>Booking, refund and mentor earning entries.</p></div><button class="btn btn-outline" id="exportCsv">↓ Export CSV</button></div>
+      <div class="table-card"><div class="table-scroll"><table><thead><tr><th>TRANSACTION</th><th>SESSION / REFERENCE</th><th>DATE & TIME</th><th>AMOUNT</th></tr></thead><tbody id="ledgerRows"></tbody></table></div><div class="empty hidden" id="ledgerEmpty">No transactions to show yet.</div></div>
     </section>
+
+    <section class="page" id="page-book">
+      <div class="section-head"><div><div class="eyebrow">FIND A TIME THAT WORKS</div><h2>Book a session</h2><p>Every slot is for one learner. Choose a future time in the next 7 days.</p></div><span class="pill" id="bookingLimit">0 / 3 active bookings</span></div>
+      <div class="filters"><div class="search-box"><span>⌕</span><input id="bookingSearch" type="search" placeholder="Search available skills or mentors..." aria-label="Search available sessions"></div><select class="filter-select" id="bookingCategory"><option value="">All categories</option><option>Technology</option><option>Design</option><option>Languages</option><option>Business</option><option>Music</option><option>Academics</option><option>Creative</option></select></div>
+      <div class="stack" id="availableSlots"></div>
+    </section>
+
     <section class="page" id="page-sessions">
-      <div class="section-heading"><div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h2>My sessions</h2><p>Keep track of what you're learning.</p></div><span class="pill" id="activeCount">0 / 3 active bookings</span></div>
+      <div class="section-head"><div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h2>My sessions</h2><p>Track upcoming sessions, cancellations and completed learning.</p></div><span class="pill" id="activeCount">0 / 3 active bookings</span></div>
       <div class="tabs" id="sessionTabs"><button class="tab active" data-filter="all">All sessions</button><button class="tab" data-filter="Booked">Upcoming</button><button class="tab" data-filter="Completed">Completed</button><button class="tab" data-filter="Cancelled">Cancelled</button></div>
-      <div class="stack-list" id="sessionList"></div>
+      <div class="stack" id="mySessions"></div>
     </section>
+
     <section class="page" id="page-mentor">
-      <div class="section-heading"><div><div class="eyebrow">SHARE YOUR EXPERTISE</div><h2>Mentor desk</h2><p>Create an offer and help someone level up.</p></div></div>
-      <div class="mentor-layout">
-        <div class="form-card"><div class="card-heading"><span class="heading-icon">＋</span><div><h3>Create a skill offer</h3><p>List something you can teach.</p></div></div>
-          <form id="offerForm">
-            <label>Skill title<input name="title" maxlength="60" placeholder="e.g. Intro to Figma" required></label>
-            <div class="form-row"><label>Category<select name="category" required><option value="">Choose category</option><option>Technology</option><option>Design</option><option>Languages</option><option>Business</option><option>Music</option><option>Academics</option><option>Creative</option></select></label><label>Level<select name="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label></div>
+      <div class="section-head"><div><div class="eyebrow">SHARE YOUR EXPERTISE</div><h2>Mentor desk</h2><p>Publish a skill offer and earn credits by teaching your peers.</p></div></div>
+      <div class="mentor-grid">
+        <div class="form-card"><div class="form-title"><span class="form-icon">＋</span><div><h3>Create a skill offer</h3><p>Give your next learner a place to start.</p></div></div>
+          <form id="offerForm"><label>Skill title<input name="title" maxlength="60" placeholder="e.g. Intro to Figma" required></label>
+            <div class="form-row"><label>Category<select name="category" required><option value="">Choose category</option><option>Technology</option><option>Design</option><option>Languages</option><option>Business</option><option>Music</option><option>Academics</option><option>Creative</option></select></label><label>Level<select name="level" required><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label></div>
             <div class="form-row"><label>Duration<select name="duration"><option value="30">30 minutes</option><option value="60">60 minutes</option></select></label><label>Credit cost<select name="cost"><option value="1">1 credit</option><option value="2">2 credits</option><option value="3">3 credits</option><option value="4">4 credits</option><option value="5">5 credits</option></select></label></div>
-            <label>First available slot<input name="slot" id="newOfferSlot" type="datetime-local" required></label>
+            <label>First available slot<input name="slot" id="newSlot" type="datetime-local" required></label>
             <button class="btn btn-primary full-width" type="submit">Publish skill offer <span>↗</span></button>
           </form>
         </div>
-        <div class="mentor-aside"><div class="info-card"><div class="eyebrow pale">HOW IT WORKS</div><h3>Teach an hour.<br>Earn an hour.</h3><p>When a learner books your session, credits are held by the platform. You receive them only after you complete the session.</p><div class="info-step"><b>01</b> Create your offer</div><div class="info-step"><b>02</b> Learner books a slot</div><div class="info-step"><b>03</b> Complete & earn credits</div></div><div class="info-note">✦ <span>Every new member starts with 10 credits. Your knowledge is your currency.</span></div></div>
+        <div><div class="info-card"><div class="eyebrow">HOW TIME EXCHANGE WORKS</div><h3>Teach an hour.<br>Earn an hour.</h3><p>When a learner books, credits are placed in the session reserve. Your wallet receives them only after you complete the session.</p><div class="info-step"><b>01</b> Create an offer and add a time slot</div><div class="info-step"><b>02</b> A learner books and credits are reserved</div><div class="info-step"><b>03</b> Complete the session and earn credits</div></div><div class="info-note">✦ <span>A cancelled session returns the learner's refund according to the 2-hour rule. Any late-cancellation remainder is tracked in the community pool.</span></div></div>
       </div>
-      <div class="section-heading compact"><div><h2>Bookings on your offers</h2><p>Sessions where you're the mentor, sorted by start time.</p></div></div>
-      <div class="stack-list" id="mentorBookings"></div>
+      <div class="section-head compact"><div><h2>Bookings on your offers</h2><p>All learners who booked your sessions, sorted by start time.</p></div></div>
+      <div class="stack" id="mentorBookings"></div>
     </section>
-    <footer>Made for curious minds. <strong>Teach one hour. Learn one hour.</strong><span>SKILLSWAP · DEMO EXPERIENCE</span></footer>
+    <footer>Made for curious minds. <b>Teach one hour. Learn one hour. Keep every credit honest.</b><span>SKILLSWAP · ROLL NO. 2601040065</span></footer>
   </main>
 </div>
-<div class="modal-backdrop hidden" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div class="eyebrow">BOOK A LEARNING SESSION</div><h2 id="modalTitle">Choose a time</h2><p class="modal-subtitle" id="modalMeta"></p><div class="slot-options" id="slotOptions"></div><div class="modal-bottom"><strong id="modalCost"></strong><button class="btn btn-primary" id="confirmBooking">Confirm booking ↗</button></div></div>
-</div>
-<script src="app.js"></script>
-</body></html>
+
+<div class="modal-backdrop hidden" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="modal-close" id="closeModal" aria-label="Close dialog">×</button><div class="eyebrow">SESSION BOOKING</div><h2 id="modalTitle">Choose a time slot</h2><p class="modal-sub" id="modalMeta"></p><div class="slot-options" id="slotOptions"></div><div class="modal-bottom"><strong id="modalCost"></strong><button class="btn btn-primary" id="confirmBooking">Confirm booking ↗</button></div><p class="modal-note">Credits are deducted from your wallet immediately. The mentor receives them only after marking the session completed.</p></div></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   SKILLSWAP BUSINESS RULES — keep all credit and booking rules here.
+   1. Every member begins with 10 credits. Wallet balance is derived as
+      10 + the sum of that member's ledger entries (never stored separately).
+   2. Booking checks: own offer, slot availability/past time, sufficient
+      balance, 3 active bookings maximum, and learner time overlap.
+   3. A booking debit moves credits into session escrow. Completion moves
+      escrow to the mentor. Cancellation returns the applicable refund;
+      any late-cancellation remainder moves to the community pool.
+   4. At least 2 hours before start = full refund. Less than 2 hours =
+      floor(50% of cost). The zero-credit refund is still ledgered.
+   5. Only a Booked session can be cancelled/completed. Completion is
+      allowed for the mentor only at/after the real start time.
+   6. One learner rating (integer 1–5) per completed session.
+   7. Offers must have valid fields and at least one future slot in 7 days.
+   ===================================================================== */
+const STORAGE_KEY = 'skillswap-single-file-v1';
+const STARTING_CREDITS = 10;
+const MAX_ACTIVE_BOOKINGS = 3;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const MEMBERS = [
+  {id:'aarav',name:'Aarav'}, {id:'meera',name:'Meera'},
+  {id:'rohan',name:'Rohan'}, {id:'sara',name:'Sara'},
+  {id:'kabir',name:'Kabir'}, {id:'ishita',name:'Ishita'}
+];
+const SAMPLE_OFFERS = [
+  {title:'Python for absolute beginners',mentor:'aarav',category:'Technology',level:'Beginner',duration:60,cost:3,rating:4.8,count:12},
+  {title:'Figma UI design foundations',mentor:'meera',category:'Design',level:'Beginner',duration:60,cost:2,rating:4.9,count:16},
+  {title:'Conversational Spanish',mentor:'rohan',category:'Languages',level:'Intermediate',duration:30,cost:1,rating:4.7,count:9},
+  {title:'Excel & data analysis',mentor:'sara',category:'Business',level:'Intermediate',duration:60,cost:3,rating:4.8,count:11},
+  {title:'Guitar chords made easy',mentor:'kabir',category:'Music',level:'Beginner',duration:30,cost:2,rating:4.6,count:8},
+  {title:'Calculus made visual',mentor:'aarav',category:'Academics',level:'Advanced',duration:60,cost:4,rating:4.9,count:7},
+  {title:'React fundamentals',mentor:'rohan',category:'Technology',level:'Intermediate',duration:60,cost:4,rating:4.9,count:14},
+  {title:'Canva social media kit',mentor:'meera',category:'Creative',level:'Beginner',duration:30,cost:2,rating:4.5,count:6},
+  {title:'Public speaking practice',mentor:'sara',category:'Business',level:'Intermediate',duration:30,cost:2,rating:4.7,count:10},
+  {title:'Japanese N5 starter',mentor:'ishita',category:'Languages',level:'Beginner',duration:60,cost:3,rating:4.9,count:13},
+  {title:'Digital illustration basics',mentor:'kabir',category:'Creative',level:'Advanced',duration:60,cost:5,rating:4.8,count:5},
+  {title:'Music theory essentials',mentor:'ishita',category:'Music',level:'Intermediate',duration:30,cost:1,rating:4.6,count:8}
+];
+function localDateInDays(days,hour,minute=0){const d=new Date();d.setDate(d.getDate()+days);d.setHours(hour,minute,0,0);return d.toISOString();}
+function createInitialState(){
+  const members=MEMBERS.map(m=>({id:m.id,name:m.name,ledger:[{id:'welcome-'+m.id,type:'Welcome credit',reference:'10 starting credits',date:new Date().toISOString(),amount:STARTING_CREDITS}]}));
+  const offers=SAMPLE_OFFERS.map((o,index)=>({
+    id:'offer-'+index,title:o.title,mentor:o.mentor,category:o.category,level:o.level,
+    duration:o.duration,cost:o.cost,ratingSum:o.rating*o.count,ratingCount:o.count,
+    slots:[1,3,5].map((dayIndex,j)=>({id:'slot-'+index+'-'+j,start:localDateInDays(dayIndex,[10,14,17][(index+j)%3]),bookingId:null}))
+  }));
+  return {version:1,members,offers,sessions:[],currentMember:'aarav'};
+}
+function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return createInitialState();const parsed=JSON.parse(raw);if(parsed.version!==1||!Array.isArray(parsed.members)||!Array.isArray(parsed.offers)||!Array.isArray(parsed.sessions))return createInitialState();return parsed;}catch(error){return createInitialState();}}
+let state=loadState();
+let sessionFilter='all';
+let selectedOfferId=null;
+let selectedSlotId=null;
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(error){showNotice('Could not save to local storage. Check your browser storage settings.','error');}}
+function memberById(id){return state.members.find(member=>member.id===id);}
+function currentMember(){return memberById(state.currentMember);}
+function offerById(id){return state.offers.find(offer=>offer.id===id);}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function balanceOf(memberId){const member=memberById(memberId);return STARTING_CREDITS+member.ledger.reduce((sum,entry)=>sum+Number(entry.amount||0),0);}
+function activeBookings(memberId){return state.sessions.filter(session=>session.learner===memberId&&session.status==='Booked');}
+function escrowTotal(){return state.sessions.filter(session=>session.status==='Booked').reduce((sum,session)=>sum+session.credits,0);}
+function communityPoolTotal(){return state.sessions.filter(session=>session.status==='Cancelled').reduce((sum,session)=>sum+(session.credits-(session.refundAmount||0)),0);}
+function formatDate(value){return new Date(value).toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});}
+function showNotice(message,type='success'){const box=document.getElementById('notice');box.textContent=message;box.className='notice show '+type;clearTimeout(showNotice.timer);showNotice.timer=setTimeout(()=>{box.className='notice';},5200);}
+function navigate(page){document.querySelectorAll('.page').forEach(section=>section.classList.toggle('active',section.id==='page-'+page));document.querySelectorAll('.nav-btn').forEach(button=>button.classList.toggle('active',button.dataset.page===page));document.getElementById('pageTitle').textContent=({market:'Find your next skill',wallet:'Your credit wallet',book:'Book a session',sessions:'My sessions',mentor:'Mentor desk'})[page];renderAll();window.scrollTo({top:0,behavior:'smooth'});}
+function availableSlots(offer){return offer.slots.filter(slot=>!slot.bookingId&&new Date(slot.start).getTime()>Date.now());}
+function averageRating(offer){return offer.ratingCount?offer.ratingSum/offer.ratingCount:0;}
+function renderAll(){document.getElementById('memberSelect').value=state.currentMember;document.getElementById('avatar').textContent=currentMember().name.charAt(0);renderMarketplace();renderWallet();renderBookingPage();renderMySessions();renderMentorDesk();}
+function renderMarketplace(){
+  const query=document.getElementById('marketSearch').value.trim().toLowerCase();
+  const category=document.getElementById('categoryFilter').value;
+  const level=document.getElementById('levelFilter').value;
+  const sort=document.getElementById('sortFilter').value;
+  let offers=state.offers.filter(offer=>(offer.title+' '+memberById(offer.mentor).name).toLowerCase().includes(query)&&(!category||offer.category===category)&&(!level||offer.level===level));
+  if(sort==='costAsc')offers.sort((a,b)=>a.cost-b.cost);
+  if(sort==='costDesc')offers.sort((a,b)=>b.cost-a.cost);
+  if(sort==='rating')offers.sort((a,b)=>averageRating(b)-averageRating(a));
+  document.getElementById('offerCount').textContent=offers.length+' skill'+(offers.length===1?'':'s')+' found';
+  document.getElementById('offerGrid').innerHTML=offers.length?offers.map(offer=>{
+    const open=availableSlots(offer).length;
+    const action=open===0?'<span class="fully-booked">Fully Booked</span>':offer.mentor===state.currentMember?'<span class="level">Your offer</span>':'<button class="btn btn-primary" data-book-offer="'+offer.id+'">View slots ↗</button>';
+    return '<article class="offer-card"><div class="offer-top"><span class="category">'+escapeHTML(offer.category)+'</span><span class="level">'+escapeHTML(offer.level)+'</span></div><h3>'+escapeHTML(offer.title)+'</h3><div class="mentor">Mentor: <b>'+escapeHTML(memberById(offer.mentor).name)+'</b>'+(offer.mentor===state.currentMember?' · Your offer':'')+'</div><div class="offer-meta"><span>◷ '+offer.duration+' min</span><span class="star">★ <b>'+averageRating(offer).toFixed(1)+'</b> ('+offer.ratingCount+')</span><span>'+open+' open slot'+(open===1?'':'s')+'</span></div><div class="offer-bottom"><div class="cost">'+offer.cost+' <small>credits</small></div>'+action+'</div></article>';
+  }).join(''):'<div class="empty">No offers match your search. Try another title, mentor, category or level.</div>';
+}
+function renderWallet(){
+  const member=currentMember();
+  document.getElementById('walletBalance').innerHTML=balanceOf(member.id)+' <small>credits</small>';
+  document.getElementById('escrowInfo').textContent=escrowTotal()+' credits currently held in booked sessions';
+  document.getElementById('poolInfo').textContent=communityPoolTotal()+' credits in community pool';
+  document.getElementById('walletActive').textContent=activeBookings(member.id).length+' / '+MAX_ACTIVE_BOOKINGS;
+  document.getElementById('ledgerCount').textContent=member.ledger.length;
+  const entries=[...member.ledger].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  document.getElementById('ledgerRows').innerHTML=entries.map(entry=>'<tr><td>'+escapeHTML(entry.type)+'</td><td>'+escapeHTML(entry.reference)+'</td><td>'+formatDate(entry.date)+'</td><td class="'+(entry.amount>0?'positive':entry.amount<0?'negative':'zero')+'">'+(entry.amount>0?'+':'')+entry.amount+' cr</td></tr>').join('');
+  document.getElementById('ledgerEmpty').classList.toggle('hidden',entries.length>0);
+}
+function renderBookingPage(){
+  const query=document.getElementById('bookingSearch').value.trim().toLowerCase();
+  const category=document.getElementById('bookingCategory').value;
+  const rows=[];
+  state.offers.filter(offer=>(offer.title+' '+memberById(offer.mentor).name).toLowerCase().includes(query)&&(!category||offer.category===category)).forEach(offer=>{
+    if(offer.mentor===state.currentMember)return;
+    availableSlots(offer).forEach(slot=>rows.push({offer,slot}));
+  });
+  rows.sort((a,b)=>new Date(a.slot.start)-new Date(b.slot.start));
+  document.getElementById('bookingLimit').textContent=activeBookings(state.currentMember).length+' / '+MAX_ACTIVE_BOOKINGS+' active bookings';
+  document.getElementById('availableSlots').innerHTML=rows.length?rows.map(row=>'<article class="session-card booking-row"><div class="date-badge">◷<small> SLOT</small></div><div class="booking-info"><b>'+escapeHTML(row.offer.title)+'</b><small>'+escapeHTML(memberById(row.offer.mentor).name)+' · '+escapeHTML(row.offer.category)+' · '+row.offer.duration+' min · '+formatDate(row.slot.start)+'</small></div><span class="cost">'+row.offer.cost+' cr</span><button class="btn btn-primary" data-book-slot="'+row.offer.id+'" data-slot-id="'+row.slot.id+'">Book</button></article>').join(''):'<div class="empty">No available slots match your filters. Try another category or check back later.</div>';
+}
+function sessionCard(session,forMentor=false){
+  const offer=offerById(session.offerId),date=new Date(session.start);
+  let action='';
+  if(forMentor&&session.status==='Booked')action='<button class="btn btn-primary" data-complete="'+session.id+'" '+(Date.now()<date.getTime()?'disabled title="Available after session start"':'')+'>Mark completed</button>';
+  if(!forMentor&&session.status==='Booked')action='<button class="btn btn-outline" data-cancel="'+session.id+'">Cancel</button>';
+  if(!forMentor&&session.status==='Completed'&&!session.rating)action='<button class="btn btn-coral" data-rate="'+session.id+'">Rate session</button>';
+  if(!forMentor&&session.rating)action='<span class="star">★ '+session.rating+'/5</span>';
+  const other=forMentor?'Learner: '+memberById(session.learner).name:'Mentor: '+memberById(session.mentor).name;
+  return '<article class="session-card"><div class="date-badge"><b>'+date.getDate()+'</b><small>'+date.toLocaleString('en',{month:'short'})+'</small></div><div class="session-main"><h3>'+escapeHTML(offer?offer.title:'Skill session')+'</h3><p>Booking ID: '+session.id+' · '+escapeHTML(other)+'<br>'+formatDate(session.start)+' · '+session.credits+' credits</p></div><div class="session-side"><span class="status '+session.status+'">'+session.status+'</span><div class="actions">'+action+'</div></div></article>';
+}
+function renderMySessions(){
+  const own=state.sessions.filter(session=>session.learner===state.currentMember);
+  document.getElementById('activeCount').textContent=activeBookings(state.currentMember).length+' / '+MAX_ACTIVE_BOOKINGS+' active bookings';
+  const visible=own.filter(session=>sessionFilter==='all'||session.status===sessionFilter).sort((a,b)=>new Date(a.start)-new Date(b.start));
+  document.getElementById('mySessions').innerHTML=visible.length?visible.map(session=>sessionCard(session)).join(''):'<div class="empty">No sessions in this view yet. Browse the marketplace or book a session to get started.</div>';
+  document.querySelectorAll('.tab').forEach(button=>button.classList.toggle('active',button.dataset.filter===sessionFilter));
+}
+function renderMentorDesk(){
+  const bookings=state.sessions.filter(session=>session.mentor===state.currentMember).sort((a,b)=>new Date(a.start)-new Date(b.start));
+  document.getElementById('mentorBookings').innerHTML=bookings.length?bookings.map(session=>sessionCard(session,true)).join(''):'<div class="empty">No learners have booked your offers yet. Create an offer to get started.</div>';
+}
+function openBookingModal(offerId,slotId=null){
+  const offer=offerById(offerId);if(!offer)return;
+  selectedOfferId=offerId;selectedSlotId=slotId;
+  document.getElementById('modalTitle').textContent=offer.title;
+  document.getElementById('modalMeta').textContent='Mentor: '+memberById(offer.mentor).name+' · '+offer.duration+' minutes';
+  document.getElementById('modalCost').textContent=offer.cost+' credits';
+  const slots=availableSlots(offer);
+  document.getElementById('slotOptions').innerHTML=slots.length?slots.map(slot=>'<label class="slot-option '+(slot.id===slotId?'selected':'')+'"><span>'+formatDate(slot.start)+'</span><input type="radio" name="selectedSlot" value="'+slot.id+'" '+(slot.id===slotId?'checked':'')+'></label>').join(''):'<div class="empty">No available slots remain for this offer.</div>';
+  document.getElementById('bookingModal').classList.remove('hidden');
+}
+function addLedgerEntry(memberId,type,reference,amount,bookingId){
+  const member=memberById(memberId);
+  member.ledger.push({id:'ledger-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),type,reference:reference+' · '+bookingId,date:new Date().toISOString(),amount});
+}
+function createBooking(){
+  const offer=offerById(selectedOfferId);
+  const slot=offer&&offer.slots.find(item=>item.id===selectedSlotId);
+  if(!offer||!slot)return showNotice('Please choose an available time slot.','error');
+  if(offer.mentor===state.currentMember)return showNotice('You cannot book your own offer. Switch to another demo member to test this offer.','error');
+  if(slot.bookingId||new Date(slot.start).getTime()<=Date.now())return showNotice('That slot is already taken or has passed. Please choose another slot.','error');
+  if(balanceOf(state.currentMember)<offer.cost)return showNotice('Not enough credits. Your current balance is '+balanceOf(state.currentMember)+' credits.','error');
+  const active=activeBookings(state.currentMember);
+  if(active.length>=MAX_ACTIVE_BOOKINGS)return showNotice('Booking limit reached. A learner can have only 3 active bookings at a time.','error');
+  const start=new Date(slot.start).getTime(),end=start+offer.duration*60000;
+  const overlaps=active.some(session=>{const other=offerById(session.offerId),otherStart=new Date(session.start).getTime(),otherEnd=otherStart+other.duration*60000;return start<otherEnd&&otherStart<end;});
+  if(overlaps)return showNotice('This session overlaps another active booking. Please choose a different time.','error');
+  const bookingId='SS-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+  slot.bookingId=bookingId;
+  state.sessions.push({id:bookingId,offerId:offer.id,slotId:slot.id,learner:state.currentMember,mentor:offer.mentor,start:slot.start,credits:offer.cost,status:'Booked',rating:null,refundAmount:null});
+  addLedgerEntry(state.currentMember,'Booking',offer.title,-offer.cost,bookingId);
+  persist();document.getElementById('bookingModal').classList.add('hidden');renderAll();
+  showNotice('Booking confirmed! Your booking ID is '+bookingId+'. '+offer.cost+' credits have been deducted and are held until completion.');
+}
+function cancelBooking(bookingId){
+  const session=state.sessions.find(item=>item.id===bookingId);
+  if(!session||session.status!=='Booked')return showNotice('Only sessions with Booked status can be cancelled.','error');
+  if(session.learner!==state.currentMember)return showNotice('Only the learner who made this booking can cancel it.','error');
+  const hoursBefore=(new Date(session.start).getTime()-Date.now())/(60*60*1000);
+  const refund=hoursBefore>=2?session.credits:Math.floor(session.credits/2);
+  session.status='Cancelled';session.refundAmount=refund;session.cancelledAt=new Date().toISOString();
+  const offer=offerById(session.offerId),slot=offer.slots.find(item=>item.id===session.slotId);
+  if(slot)slot.bookingId=null;
+  addLedgerEntry(session.learner,'Refund',offer.title,refund,bookingId);
+  persist();renderAll();
+  const forfeited=session.credits-refund;
+  showNotice('Session cancelled. Refund: '+refund+' of '+session.credits+' credits'+(hoursBefore>=2?' (full refund: at least 2 hours before start).': ' (50% refund, rounded down).')+(forfeited?' '+forfeited+' credit(s) moved to the community pool.':''));
+}
+function completeSession(bookingId){
+  const session=state.sessions.find(item=>item.id===bookingId);
+  if(!session||session.status!=='Booked')return showNotice('Only a Booked session can be marked Completed.','error');
+  if(session.mentor!==state.currentMember)return showNotice('Only the mentor for this offer can complete the session.','error');
+  if(Date.now()<new Date(session.start).getTime())return showNotice('You can mark this session Completed only after its start time.','error');
+  session.status='Completed';session.completedAt=new Date().toISOString();
+  const offer=offerById(session.offerId);
+  addLedgerEntry(session.mentor,'Earning',offer.title,session.credits,bookingId);
+  persist();renderAll();showNotice('Session completed. '+session.credits+' credits have been added to your wallet.');
+}
+function rateSession(bookingId){
+  const session=state.sessions.find(item=>item.id===bookingId);
+  if(!session||session.status!=='Completed'||session.learner!==state.currentMember||session.rating)return showNotice('This session cannot be rated again.','error');
+  const answer=prompt('Rate this completed session from 1 to 5:');if(answer===null)return;
+  const rating=Number(answer);
+  if(!Number.isInteger(rating)||rating<1||rating>5)return showNotice('Please enter a whole-number rating from 1 to 5.','error');
+  const offer=offerById(session.offerId);offer.ratingSum+=rating;offer.ratingCount+=1;session.rating=rating;session.ratedAt=new Date().toISOString();
+  persist();renderAll();showNotice('Thank you! Your '+rating+'-star rating has been saved and the offer average updated.');
+}
+function createOffer(event){
+  event.preventDefault();const form=event.currentTarget,formData=new FormData(form);
+  const title=String(formData.get('title')||'').trim(),category=String(formData.get('category')||''),level=String(formData.get('level')||''),duration=Number(formData.get('duration')),cost=Number(formData.get('cost')),slotInput=String(formData.get('slot')||''),start=new Date(slotInput);
+  if(!title||!category||!level||!slotInput||Number.isNaN(start.getTime()))return showNotice('Please complete all fields and add at least one valid time slot.','error');
+  if(start.getTime()<=Date.now())return showNotice('The first slot must be in the future.','error');
+  if(start.getTime()>Date.now()+7*DAY_MS)return showNotice('Choose a slot within the next 7 days.','error');
+  if(![30,60].includes(duration)||!Number.isInteger(cost)||cost<1||cost>5)return showNotice('Duration must be 30 or 60 minutes and cost must be 1–5 credits.','error');
+  state.offers.push({id:'offer-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),title,mentor:state.currentMember,category,level,duration,cost,ratingSum:0,ratingCount:0,slots:[{id:'slot-'+Date.now(),start:start.toISOString(),bookingId:null}]});
+  persist();form.reset();renderAll();showNotice('Your offer is published with one available time slot.');
+}
+function exportLedger(){
+  const rows=[['Transaction','Session / Reference','Date','Amount'],...currentMember().ledger.map(entry=>[entry.type,entry.reference,entry.date,entry.amount])];
+  const csv=rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='skillswap-'+currentMember().id+'-ledger.csv';link.click();URL.revokeObjectURL(url);
+}
+function resetDemo(){if(!confirm('Reset all six members, offers, bookings, wallets and ratings to the original demo data?'))return;state=createInitialState();sessionFilter='all';persist();renderAll();showNotice('Demo data reset. Every member starts again with 10 credits.');}
+
+// Navigation and controls
+const memberSelect=document.getElementById('memberSelect');
+memberSelect.innerHTML=MEMBERS.map(member=>'<option value="'+member.id+'">'+member.name+'</option>').join('');
+memberSelect.addEventListener('change',event=>{state.currentMember=event.target.value;persist();renderAll();showNotice('Switched to '+currentMember().name+'. Wallet, bookings and mentor desk now show this member.','info');});
+document.getElementById('mainNav').addEventListener('click',event=>{const button=event.target.closest('[data-page]');if(button)navigate(button.dataset.page);});
+['marketSearch','categoryFilter','levelFilter','sortFilter'].forEach(id=>document.getElementById(id).addEventListener(id==='marketSearch'?'input':'change',renderMarketplace));
+['bookingSearch','bookingCategory'].forEach(id=>document.getElementById(id).addEventListener(id==='bookingSearch'?'input':'change',renderBookingPage));
+document.getElementById('offerGrid').addEventListener('click',event=>{const button=event.target.closest('[data-book-offer]');if(button)openBookingModal(button.dataset.bookOffer);});
+document.getElementById('availableSlots').addEventListener('click',event=>{const button=event.target.closest('[data-book-slot]');if(button)openBookingModal(button.dataset.bookSlot,button.dataset.slotId);});
+document.getElementById('slotOptions').addEventListener('change',event=>{if(event.target.name==='selectedSlot'){selectedSlotId=event.target.value;document.querySelectorAll('.slot-option').forEach(label=>label.classList.toggle('selected',label.querySelector('input').checked));}});
+document.getElementById('confirmBooking').addEventListener('click',createBooking);
+document.getElementById('closeModal').addEventListener('click',()=>document.getElementById('bookingModal').classList.add('hidden'));
+document.getElementById('bookingModal').addEventListener('click',event=>{if(event.target.id==='bookingModal')event.currentTarget.classList.add('hidden');});
+document.getElementById('sessionTabs').addEventListener('click',event=>{const button=event.target.closest('[data-filter]');if(button){sessionFilter=button.dataset.filter;renderMySessions();}});
+document.getElementById('mySessions').addEventListener('click',event=>{const cancel=event.target.closest('[data-cancel]'),rate=event.target.closest('[data-rate]');if(cancel)cancelBooking(cancel.dataset.cancel);if(rate)rateSession(rate.dataset.rate);});
+document.getElementById('mentorBookings').addEventListener('click',event=>{const button=event.target.closest('[data-complete]');if(button)completeSession(button.dataset.complete);});
+document.getElementById('offerForm').addEventListener('submit',createOffer);
+document.getElementById('exportCsv').addEventListener('click',exportLedger);
+document.getElementById('resetDemo').addEventListener('click',resetDemo);
+document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const minSlot=new Date(Date.now()+60*60*1000);minSlot.setMinutes(minSlot.getMinutes()-minSlot.getTimezoneOffset());document.getElementById('newSlot').min=minSlot.toISOString().slice(0,16);document.getElementById('newSlot').max=new Date(Date.now()+7*DAY_MS).toISOString().slice(0,16);
+persist();renderAll();
+</script>
+</body>
+</html>
